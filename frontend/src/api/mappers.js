@@ -1,0 +1,8 @@
+const statusFromApi={NEW:'جدید',OPEN:'باز',IN_PROGRESS:'در حال بررسی',WAITING_FOR_CUSTOMER:'در انتظار پاسخ',RESOLVED:'حل شده',CLOSED:'بسته شده'};
+const priorityFromApi={LOW:'پایین',MEDIUM:'متوسط',HIGH:'بالا',URGENT:'فوری'};
+const categoryFromApi={TECHNICAL:'فنی',BILLING:'مالی',ACCOUNT:'حساب کاربری',GENERAL:'عمومی'};
+export const toApiStatus=(v)=>({'جدید':'NEW','باز':'OPEN','در حال بررسی':'IN_PROGRESS','در انتظار پاسخ':'WAITING_FOR_CUSTOMER','حل شده':'RESOLVED','بسته شده':'CLOSED'}[v]||v);
+export const toApiPriority=(v)=>({'پایین':'LOW','متوسط':'MEDIUM','بالا':'HIGH','فوری':'URGENT'}[v]||v||'MEDIUM');
+export const toApiCategory=(v)=>({'فنی':'TECHNICAL','مالی':'BILLING','حساب کاربری':'ACCOUNT','عمومی':'GENERAL','اداری':'GENERAL','منابع انسانی':'GENERAL','پشتیبانی':'GENERAL'}[v]||'GENERAL');
+export function fromApiTicket(t){return {id:t.id,title:t.title,description:t.description,category:categoryFromApi[t.category]||'عمومی',status:statusFromApi[t.status]||t.status,priority:priorityFromApi[t.priority]||t.priority,requester:t.requester?.displayName||'',requesterId:t.requester?.id,assignee:t.assignee?.displayName||null,assigneeId:t.assignee?.id||null,date:t.createdAt?new Intl.DateTimeFormat('fa-IR').format(new Date(t.createdAt)):'—',updated:t.updatedAt?new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'short'}).format(new Date(t.updatedAt)):'—',dueAt:t.dueAt,messages:t.messageCount||0,conversation:[]};}
+export function toApiTicketInput(t){return {title:t.title,description:t.description,category:toApiCategory(t.category),priority:toApiPriority(t.priority),dueAt:t.dueDate?new Date(`${t.dueDate}T23:59:00`).toISOString():null};}

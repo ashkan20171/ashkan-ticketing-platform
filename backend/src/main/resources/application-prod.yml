@@ -1,0 +1,33 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+server:
+  forward-headers-strategy: framework
+  shutdown: graceful
+app:
+  security:
+    jwt-secret: ${ASHKAN_JWT_SECRET}
+    refresh-cookie-secure: ${ASHKAN_REFRESH_COOKIE_SECURE:true}
+    refresh-cookie-same-site: ${ASHKAN_REFRESH_COOKIE_SAME_SITE:Lax}
+    allowed-origins: ${ASHKAN_ALLOWED_ORIGINS}
+management:
+  endpoint:
+    health:
+      show-details: never
+
+spring:
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+app:
+  security:
+    reset-url: ${ASHKAN_PASSWORD_RESET_URL}
